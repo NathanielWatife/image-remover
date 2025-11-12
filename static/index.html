@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Background Remover</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Image Background Remover</h1>
+        <p>Upload an image to remove its background</p>
+        
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-content">
+                <span class="upload-icon">📁</span>
+                <p>Drag & drop an image here or click to browse</p>
+                <input type="file" id="fileInput" accept="image/*" hidden>
+                <button type="button" onclick="document.getElementById('fileInput').click()">
+                    Choose File
+                </button>
+            </div>
+        </div>
+        
+        <div class="preview-container">
+            <div class="preview-box">
+                <h3>Original Image</h3>
+                <div id="originalPreview" class="image-preview"></div>
+            </div>
+            <div class="preview-box">
+                <h3>Background Removed</h3>
+                <div id="resultPreview" class="image-preview">
+                    <p>Result will appear here</p>
+                </div>
+            </div>
+        </div>
+        
+        <button id="processBtn" class="process-btn" disabled>
+            Remove Background
+        </button>
+        
+        <button id="downloadBtn" class="download-btn" disabled>
+            Download Result
+        </button>
+        
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Processing image...</p>
+        </div>
+        
+        <div id="error" class="error hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
